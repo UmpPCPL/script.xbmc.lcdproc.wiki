@@ -8,13 +8,36 @@ This Python addon provides a drop-in replacement for this functionality, while a
 * More customizable (e.g. scroll separators)
 
 == Installation ==
+As of now, no (third-party) repository exists for easy installation and/or updating. You currently need to clone this repository or download a repo tarball.
+=== GIT clone method ===
+ $ git clone git://github.com/herrnst/script.xbmc.lcd.git
+If updates (new commits - WARNING! May cause addon breakage! :) ) are available, you can simply do
+ $ git pull
+inside the clone destination directory.
 
-
-
+Then copy the repository contents to ~/.xbmc/addons/ or your XBMC installation system addon directory (e.g. /usr/share/xbmc/addons/), or create a symlink to the cloned GIT repo.
+=== ZIP/Tarball method ===
+Download an archive with the contents of the master branch from
+ https://github.com/herrnst/script.xbmc.lcd/zipball/master
+or
+ https://github.com/herrnst/script.xbmc.lcd/tarball/master
+Then unpack and move the contents to your preferred addon install location.
 == Configuration ==
-
 === GUI Add-On Settings ===
-
+'''Use remote LCDproc'''
+Enable to connect to a host running LCDd other than localhost.
+'''LCDd IP'''
+(editable when "Use remote LCDproc" option is set) Host address or name of remote LCDd server.
+'''Show heartbeat symbol'''
+Show animated LCDproc heartbeat symbol ontop of XBMC display contents.
+'''Delay for scrolling text'''
+Increase this value for slower scroll speed (may improve readability on "bad/slow" displays).
+'''Dim backlight on screensaver'''
+Turns off display backlight when screensaver mode gets active.
+'''Navigation display duration (s)'''
+Timeout before switching back to current playing media content display when navigating.
+'''Display refresh rate (Hz)'''
+Sets how often it shall be checked if display contents needs updating. Higher values improve "responsiveness", but can lead to performance problems on slow/embedded systems and/or LCDproc.
 === LCD.xml ===
 
 == Credits & Copyright ==
