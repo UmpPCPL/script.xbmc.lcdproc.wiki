@@ -1,0 +1,22 @@
+== Introduction ==
+As it currently seems, LCDproc support is going to be completely removed from XBMC core (the post-Frodo roadmap and several PR request comments suggest this).
+
+This Python addon provides a drop-in replacement for this functionality, while additionally improving things:
+* Cleaner communication with LCDd: All command replies are read back and reacted upon. Only things that are actually changed are written to the display, lowering socket communication and Bus/Serial communication load.
+* Special chars (icons, progress bars, big numbers) no longer are written directly to LCDd. Icons, progress bars and big numbers are handled by their respective widget equivalents. This removes the need for character translation tables and enables these features for all (even character-based) displays supported by LCDd's drivers. Matching InfoLabels are intercepted by the addon and no longer be passed to GUIInfoManager.
+* Changes to LCD.xml or configuration parameters at most require only a reload of the addon. It is no longer required to restart XBMC.
+* More customizable (e.g. scroll separators)
+
+== Installation ==
+
+
+
+== Configuration ==
+
+=== GUI Add-On Settings ===
+
+=== LCD.xml ===
+
+== Credits & Copyright ==
+
+Welcome to the script.xbmc.lcd wiki!
