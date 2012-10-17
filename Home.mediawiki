@@ -63,7 +63,7 @@ Sets how often it shall be checked if display contents needs updating. Higher va
 === LCD.xml ===
 Inside LCD.xml's &lt;lcd&gt;&lt;/lcd&gt; configuration block, these tags can be set to change the behaviour and contents of the addon:
 
-==== Options ===
+==== Options ====
 
 * &lt;disableonplay&gt;[video,music]&lt;/disableonplay&gt;
 
