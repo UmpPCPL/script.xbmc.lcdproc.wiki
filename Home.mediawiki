@@ -9,6 +9,8 @@ This Python addon provides a drop-in replacement for this functionality, while a
 
 == Installation ==
 As of now, no (third-party) repository exists for easy installation and/or updating. You currently need to clone this repository or download a repo tarball.
+After installation, don't forget to enable the addon using XBMC's addon manager if it's not automatically enabled.
+
 === GIT clone method ===
  $ git clone git://github.com/herrnst/script.xbmc.lcd.git
 If updates (new commits - WARNING! May cause addon breakage! :) ) are available, you can simply do
