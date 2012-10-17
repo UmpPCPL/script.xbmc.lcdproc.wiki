@@ -7,8 +7,14 @@ This Python addon provides a drop-in replacement for this functionality, while a
 * Changes to LCD.xml or configuration parameters at most require only a reload of the addon. It is no longer required to restart XBMC.
 * More customizable (e.g. scroll separators)
 
+== Requirements ==
+A working XBMC installation. Linux tested, feedback on MacOS/Darwin, Windows et al required.
+
+The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11.0) - PVR variant highly recommended.
+
 == Installation ==
 As of now, no (third-party) repository exists for easy installation and/or updating. You currently need to clone this repository or download a repo tarball.
+
 After installation, don't forget to enable the addon using XBMC's addon manager if it's not automatically enabled.
 
 === GIT clone method ===
@@ -26,22 +32,141 @@ or
 Then unpack and move the contents to your preferred addon install location.
 == Configuration ==
 === GUI Add-On Settings ===
-'''Use remote LCDproc'''
+'''Use remote LCDproc''':
+
 Enable to connect to a host running LCDd other than localhost.
-'''LCDd IP'''
+
+'''LCDd IP''':
+
 (editable when "Use remote LCDproc" option is set) Host address or name of remote LCDd server.
-'''Show heartbeat symbol'''
+
+'''Show heartbeat symbol''':
+
 Show animated LCDproc heartbeat symbol ontop of XBMC display contents.
-'''Delay for scrolling text'''
+
+'''Delay for scrolling text''':
+
 Increase this value for slower scroll speed (may improve readability on "bad/slow" displays).
-'''Dim backlight on screensaver'''
+
+'''Dim backlight on screensaver''':
+
 Turns off display backlight when screensaver mode gets active.
-'''Navigation display duration (s)'''
+
+'''Navigation display duration (s)''':
+
 Timeout before switching back to current playing media content display when navigating.
-'''Display refresh rate (Hz)'''
+
+'''Display refresh rate (Hz)''':
+
 Sets how often it shall be checked if display contents needs updating. Higher values improve "responsiveness", but can lead to performance problems on slow/embedded systems and/or LCDproc.
+
 === LCD.xml ===
+Inside LCD.xml's &lt;lcd&gt;&lt;/lcd&gt; configuration block, these tags can be set to change the behaviour and contents of the addon:
 
-== Credits & Copyright ==
+==== Options ===
 
-Welcome to the script.xbmc.lcd wiki!
+* &lt;disableonplay&gt;[video,music]&lt;/disableonplay&gt;
+
+Clears display contents and turns off backlight when playing video and/or music media.
+
+* &lt;scrollseparator&gt;(separatortext)&lt;/scrollseparator&gt;
+
+When string length exceeds the display width and the line gets scrolled, use (separatortext) as separator between repetitions. Adds greatly on readability.
+
+* &lt;progressbarsurroundings&gt;[on]&lt;/progressbarsurroundings&gt;
+
+When set to "on", progress bar lines get enclosed in "[]" brackets. If set to anything else than "on", no brackets are drawn.
+
+==== Modes ====
+
+* &lt;navigation&gt;...&lt;/navigation&gt;
+
+User-triggered navigation (e.g. by keyboard, mouse or remote control).
+
+* &lt;music&gt;...&lt;/music&gt;
+
+XBMC playing music.
+
+* &lt;video&gt;...&lt;/video&gt;
+
+XBMC playing video/movie/TV show.
+
+* &lt;general&gt;...&lt;/general&gt;
+
+Generic (fallback) display mode.
+
+* &lt;screensaver&gt;...&lt;/screensaver&gt;
+
+Screensaver is active.
+
+* &lt;xbelaunch&gt;...&lt;/xbelaunch&gt;
+
+External program is run.
+
+* &lt;pvrtv&gt;...&lt;/pvrtv&gt;
+
+XBMC is playing Live TV delivered via any PVR addon.
+
+* &lt;pvrradio&gt;...&lt;/pvrradio&gt;
+
+Playing Live Radio from PVR addon.
+
+==== Special InfoLabel handling ====
+
+These InfoLabels are intercepted by this addon and replaced by native LCDd widgets:
+
+* $INFO[LCD.ProgressBar]
+
+If this label is found, all other contents of this line are dropped, and a "hbar" widget will be displayed showing a progress bar of the currently playing media file.
+
+* $INFO[LCD.PlayIcon]
+
+When this is found, the line will be indented by two characters, and a Play/Pause/FastForward/Rewind icon is shown in front of it. If the line exceeds the display width, the text (not the icon) will be scrolled.
+
+* $INFO[LCD.Time21] (and all known variants like .Time22, TimeWide21 et al)
+
+If any of the current modes lines contain one of these, all other configured contents are ignored/removed, and a "Full Screen" Big Digit display showing current playback time of the running media is displayed, using the "num" widgets.
+
+=== Example LCD.xml file ===
+Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. SoundGraph iMON LCD:
+
+ <lcd>
+    <disableonplay></disableonplay>
+    <scrollseparator>*</scrollseparator>
+    <progressbarsurroundings>on</progressbarsurroundings>
+    <navigation>
+       <line>$INFO[System.CurrentWindow]</line>
+       <line>$INFO[System.CurrentControl]</line>
+    </navigation>
+    <music>
+       <line>$INFO[LCD.PlayIcon] $INFO[Player.Time]</line>
+       <line>$INFO[MusicPlayer.Artist] - $INFO[MusicPlayer.Title]</line>
+    </music>
+    <video>
+       <line>$INFO[LCD.PlayIcon] $INFO[Player.Time]</line>
+       <line>$INFO[VideoPlayer.Title]</line>
+    </video>
+    <general>
+       <line>XBMC running...</line>
+       <line>$INFO[System.Time] $INFO[System.Date]</line>
+    </general>
+    <screensaver>
+      <line>$INFO[LCD.TimeWide21]</line>
+    </screensaver>
+    <xbelaunch>
+      <line>Playing</line>
+      <line>$INFO[System.LaunchXBE]</line>
+    </xbelaunch>
+    <pvrtv>
+       <line>$INFO[VideoPlayer.ChannelName]</line>
+       <line>$INFO[VideoPlayer.Title]</line>
+    </pvrtv>
+    <pvrradio>
+       <line>$INFO[MusicPlayer.ChannelName]: $INFO[MusicPlayer.Title]</line>
+       <line>$INFO[LCD.ProgressBar]</line>
+    </pvrradio>
+ </lcd>
+
+== Credits ==
+
+This addon was originally started by XBMC team member Memphiz. Thanks for your very kind permission to take your code as base for this!
