@@ -171,7 +171,7 @@ Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. S
 === Python Version < 2.7 ===
 Please note that if the installed System Python Version is "older" than 2.7 (the case e.g. on Ubuntu Lucid 10.04, Debian Squeeze and maybe more), special care on upper/lower-case correctness has to be taken, as these versions don't support the "flags=re.IGNORECASE" statement for re.sub() calls.
 
-Please use the exact casings as described [[Home#wiki-Special InfoLabel handling|above]], then everything should work perfectly.
+Please use the exact casings as described [[Home#wiki-Special_InfoLabel_handling|above]], then everything should work perfectly.
 
 == Credits ==
 
