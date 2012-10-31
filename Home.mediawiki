@@ -48,6 +48,10 @@ Show animated LCDproc heartbeat symbol ontop of XBMC display contents.
 
 Increase this value for slower scroll speed (may improve readability on "bad/slow" displays).
 
+'''Scroll mode''':
+
+Sets text scrolling mode either to '''Marquee''' (scrolled text scrolls straight through the display; default setting) or '''Left/Right''' (bounces scrolled text from left to right and vice versa).
+
 '''Dim backlight on screensaver''':
 
 Turns off display backlight when screensaver mode gets active.
@@ -76,6 +80,14 @@ When string length exceeds the display width and the line gets scrolled, use (se
 * &lt;progressbarsurroundings&gt;[on]&lt;/progressbarsurroundings&gt;
 
 When set to "on", progress bar lines get enclosed in "[]" brackets. If set to anything else than "on", no brackets are drawn.
+
+* &lt;icontextoffset&gt;''(numeric value)''&lt;/icontextoffset&gt;
+
+If specified, this overrides the default offset of two (2) characters for lines containing a play/pause icon. Handy for users using e.g. graphlcd-based displays where e.g. the play icon occupies two characters and additional information shall be displayed with a blank inbetween.
+
+* &lt;allowemptylines&gt;[on]&lt;/allowemptylines&gt;
+
+Set this to "on" if empty/blank lines should not be filtered but rather are inserted for layout purposes, e.g. when using displays with more than 4 text lines.
 
 ==== Modes ====
 
