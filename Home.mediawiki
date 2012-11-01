@@ -226,3 +226,7 @@ Please use the exact casings as described [[Home#wiki-Special_InfoLabel_handling
 == Credits ==
 
 This addon was originally started by XBMC team member Memphiz. Thanks for your very kind permission to take your code as base for this!
+
+== License ==
+
+The addon is licensed under the terms of the GNU General Public License version 2. See LICENSE.txt or http://www.gnu.org/licenses/gpl-2.0.html for more information.
