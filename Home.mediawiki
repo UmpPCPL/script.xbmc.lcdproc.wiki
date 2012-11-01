@@ -180,6 +180,10 @@ Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. S
     <disableonplay></disableonplay>
     <scrollseparator>*</scrollseparator>
     <progressbarsurroundings>on</progressbarsurroundings>
+    <icontextoffset>2</icontextoffset>
+    <allowemptylines>off</allowemptylines>
+    <extrabar1>progress</extrabar1>
+    <extrabar2>volume</extrabar2>
     <navigation>
        <line>$INFO[System.CurrentWindow]</line>
        <line>$INFO[System.CurrentControl]</line>
