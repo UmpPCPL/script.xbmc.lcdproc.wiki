@@ -37,6 +37,16 @@ If updates (new commits - WARNING! May cause addon breakage! :) ) are available,
  $ git pull
 inside the clone destination directory.
 
+Optional:
+
+If you like to use a specific version (e.g. when something in master rendered your desired function unusable or causes breakage/python errors), checkout a release branch.
+
+Use
+ $ git branch -a
+to see available (release) branches. Then do
+ $ git checkout --track -b <branchname> <remote>/<branchname>
+to switch to the desired branch.
+
 Then copy the repository contents to ~/.xbmc/addons/ or your XBMC installation system addon directory (e.g. /usr/share/xbmc/addons/), or create a symlink to the cloned GIT repo.
 === ZIP/Tarball method ===
 Download an archive with the contents of the master branch from
@@ -44,6 +54,12 @@ Download an archive with the contents of the master branch from
 or
  https://github.com/herrnst/script.xbmc.lcd/tarball/master
 Then unpack and move the contents to your preferred addon install location.
+
+Optional downloads:
+ Version 1.1.0:
+   https://github.com/herrnst/script.xbmc.lcd/zipball/release/1.1.0
+   https://github.com/herrnst/script.xbmc.lcd/tarball/release/1.1.0
+
 == Configuration ==
 === GUI Add-On Settings ===
 '''Use remote LCDproc''':
@@ -102,6 +118,10 @@ If specified, this overrides the default offset of two (2) characters for lines 
 * &lt;allowemptylines&gt;[on]&lt;/allowemptylines&gt;
 
 Set this to "on" if empty/blank lines should not be filtered but rather are inserted for layout purposes, e.g. when using displays with more than 4 text lines.
+
+* &lt;extrabar'''X'''&gt;[progress|volume|menu]&lt;/extrabar'''X'''&gt; ''(new in v1.2.0)''
+
+Sets additional display bar '''X''' (depending on display type, up to 20 additional bars manageable) to represent the specified value. "progress" represents a progress bar of the currently playing media. "volume" shows XBMC's volume setting. "menu" shows a 100% filled bar when the menu is active.
 
 ==== Modes ====
 
