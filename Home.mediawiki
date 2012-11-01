@@ -7,6 +7,20 @@ This Python addon provides a drop-in replacement for this functionality, while a
 * Changes to LCD.xml or configuration parameters at most require only a reload of the addon. It is no longer required to restart XBMC.
 * More customizable (e.g. scroll separators)
 
+== Version changes ==
+
+=== 1.2.0 / current (master) ===
+* Support for extra stuff (icons, bars) on supporting displays
+* Extra stuff handling for SoundGraph iMON LCD and Futaba/Targa mdm166a VFD devices (presence will be autodetected)
+
+=== 1.1.0 ===
+* greatly improved client/server communication
+* native widgets for bars, icons and bignumbers
+* character conversion left to be done by LCDproc
+* additional configuration options
+=== 1.0.0 ===
+* initial addon release
+
 == Requirements ==
 A working XBMC installation. Linux tested, feedback on MacOS/Darwin, Windows et al required.
 
