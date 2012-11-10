@@ -86,6 +86,10 @@ Sets text scrolling mode either to '''Marquee''' (scrolled text scrolls straight
 
 Turns off display backlight when screensaver mode gets active.
 
+'''Dim backlight on shutdown''':
+
+Turns off display backlight when unloading the addon (e.g. when shutting down XBMC).
+
 '''Navigation display duration (s)''':
 
 Timeout before switching back to current playing media content display when navigating.
@@ -101,7 +105,11 @@ Inside LCD.xml's &lt;lcd&gt;&lt;/lcd&gt; configuration block, these tags can be 
 
 * &lt;disableonplay&gt;[video,music]&lt;/disableonplay&gt;
 
-Clears display contents and turns off backlight when playing video and/or music media.
+Turns off backlight when playing video and/or music media.
+
+* &lt;disableonplaydelay&gt;''(numeric value)''&lt;/disableonplaydelay&gt;
+
+Delay in seconds after turning off backlight when disableonplay is configured.
 
 * &lt;scrollseparator&gt;(separatortext)&lt;/scrollseparator&gt;
 
