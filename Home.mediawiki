@@ -2,6 +2,7 @@
 As it currently seems, LCDproc support is going to be completely removed from XBMC core (the post-Frodo roadmap and several PR request comments suggest this).
 
 This Python addon provides a drop-in replacement for this functionality, while additionally improving things:
+* New in 1.2.0: Support for extra information display (icons, bars) on SoundGraph iMON LCD and Targa/Futaba mdm166a displays (icons will get lit according to currently playing media's codecs, etc.)
 * Cleaner communication with LCDd: All command replies are read back and reacted upon. Only things that are actually changed are written to the display, lowering socket communication and Bus/Serial communication load.
 * Special chars (icons, progress bars, big numbers) no longer are written directly to LCDd. Icons, progress bars and big numbers are handled by their respective widget equivalents. This removes the need for character translation tables and enables these features for all (even character-based) displays supported by LCDd's drivers. Matching InfoLabels are intercepted by the addon and no longer be passed to GUIInfoManager.
 * Changes to LCD.xml or configuration parameters at most require only a reload of the addon. It is no longer required to restart XBMC.
@@ -27,6 +28,8 @@ A working XBMC installation. Linux tested, feedback on MacOS/Darwin, Windows et 
 The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11.0) - PVR variant highly recommended. A properly configured and working LCDproc setup is obligatory.
 
 == Installation ==
+'''Important note''': Please make sure to disable XBMC's core LCD/VFD support (disable Settings - Video - Use LCD/VFD) to not cause any conflicts!
+
 As of now, no (third-party) repository exists for easy installation and/or updating. You currently need to clone this repository or download a repo tarball.
 
 After installation, don't forget to enable the addon using XBMC's addon manager if it's not automatically enabled.
@@ -233,7 +236,7 @@ Please use the exact casings as described [[Home#wiki-Special_InfoLabel_handling
 
 == Credits ==
 
-This addon was originally started by XBMC team member Memphiz. Thanks for your very kind permission to take your code as base for this!
+This addon was originally started by XBMC team member Memphiz. Thanks for your very kind permission to take your code as base for this! Original core implementation of the iMON/mdm166a support was done by vdr-portal.de's user theonlychriss.
 
 == License ==
 
