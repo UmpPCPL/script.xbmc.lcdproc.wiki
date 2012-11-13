@@ -182,13 +182,14 @@ When this is found, the line will be indented by two characters, and a Play/Paus
 
 * $INFO[LCD.Time21] (and all known variants like .Time22, TimeWide21 et al)
 
-If any of the current modes lines contain one of these, all other configured contents are ignored/removed, and a "Full Screen" Big Digit display showing current playback time of the running media is displayed, using the "num" widgets.
+If any of the current modes lines contain one of these, all other configured contents are ignored/removed, and a "Full Screen" Big Digit display showing current playback time of the running media is displayed, using the "num" widgets. If nothing is playing (plain idle screensaver), local system time will be shown.
 
 === Example LCD.xml file ===
 Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. SoundGraph iMON LCD:
 
  <lcd>
     <disableonplay></disableonplay>
+    <disableonplaydelay>0</disableonplaydelay>
     <scrollseparator>*</scrollseparator>
     <progressbarsurroundings>on</progressbarsurroundings>
     <icontextoffset>2</icontextoffset>
