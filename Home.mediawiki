@@ -67,17 +67,7 @@ Optional downloads:
 
 == Configuration ==
 === GUI Add-On Settings ===
-'''Use remote LCDproc''':
-
-Enable to connect to a host running LCDd other than localhost.
-
-'''LCDd IP''':
-
-(editable when "Use remote LCDproc" option is set) Host address or name of remote LCDd server.
-
-'''Show heartbeat symbol''':
-
-Show animated LCDproc heartbeat symbol ontop of XBMC display contents.
+==== Category: Behaviour ====
 
 '''Delay for scrolling text''':
 
@@ -87,6 +77,16 @@ Increase this value for slower scroll speed (may improve readability on "bad/slo
 
 Sets text scrolling mode either to '''Marquee''' (scrolled text scrolls straight through the display; default setting) or '''Left/Right''' (bounces scrolled text from left to right and vice versa).
 
+'''Navigation display duration (s)''':
+
+Timeout before switching back to current playing media content display when navigating.
+
+'''Display refresh rate (Hz)''':
+
+Sets how often it shall be checked if display contents needs updating. Higher values improve "responsiveness", but can lead to performance problems on slow/embedded systems and/or LCDproc.
+
+==== Category: Backlight ====
+
 '''Dim backlight on screensaver''':
 
 Turns off display backlight when screensaver mode gets active.
@@ -95,13 +95,27 @@ Turns off display backlight when screensaver mode gets active.
 
 Turns off display backlight when unloading the addon (e.g. when shutting down XBMC).
 
-'''Navigation display duration (s)''':
+==== Category: Connection ====
 
-Timeout before switching back to current playing media content display when navigating.
+'''Use remote LCDproc''':
 
-'''Display refresh rate (Hz)''':
+Enable to connect to a host running LCDd other than localhost.
 
-Sets how often it shall be checked if display contents needs updating. Higher values improve "responsiveness", but can lead to performance problems on slow/embedded systems and/or LCDproc.
+'''LCDd IP''':
+
+(editable when "Use remote LCDproc" option is set) Host address or name of remote LCDd server.
+
+'''LCDd Port''':
+
+(editable when "Use remote LCDproc" option is set) TCP port number of remote LCDd server (default: 13666).
+
+'''Show heartbeat symbol''':
+
+Show animated LCDproc heartbeat symbol ontop of XBMC display contents.
+
+'''Hide connection error notifications''':
+
+If enabled, suppressed kai toaster popup display for connection problems/restoration to LCDd (default: enabled).
 
 === LCD.xml ===
 Inside LCD.xml's &lt;lcd&gt;&lt;/lcd&gt; configuration block, these tags can be set to change the behaviour and contents of the addon:
