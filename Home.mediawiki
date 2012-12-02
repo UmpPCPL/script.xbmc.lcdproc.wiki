@@ -3,6 +3,7 @@ As it currently seems, LCDproc support is going to be completely removed from XB
 
 This Python addon provides a drop-in replacement for this functionality, while additionally improving things:
 * New in 1.2.0: Support for extra information display (icons, bars) on SoundGraph iMON LCD and Targa/Futaba mdm166a displays (icons will get lit according to currently playing media's codecs, etc.)
+* New in 1.2.0: Option to align each line either left (default), centered or right via additional Labels
 * Cleaner communication with LCDd: All command replies are read back and reacted upon. Only things that are actually changed are written to the display, lowering socket communication and Bus/Serial communication load.
 * Special chars (icons, progress bars, big numbers) no longer are written directly to LCDd. Icons, progress bars and big numbers are handled by their respective widget equivalents. This removes the need for character translation tables and enables these features for all (even character-based) displays supported by LCDd's drivers. Matching InfoLabels are intercepted by the addon and no longer be passed to GUIInfoManager.
 * Changes to LCD.xml or configuration parameters at most require only a reload of the addon. It is no longer required to restart XBMC.
@@ -13,6 +14,7 @@ This Python addon provides a drop-in replacement for this functionality, while a
 === 1.2.0 / current (master) ===
 * Support for extra stuff (icons, bars) on supporting displays
 * Extra stuff handling for SoundGraph iMON LCD and Futaba/Targa mdm166a VFD devices (presence will be autodetected)
+* Align each line either left (default), centered or right
 * Fixed connection problem popup annoyance
 * GUI settings cleanup and some more LCD.xml configurables
 
@@ -199,6 +201,14 @@ When this is found, the line will be indented by two characters, and a Play/Paus
 * $INFO[LCD.Time21] (and all known variants like .Time22, TimeWide21 et al)
 
 If any of the current modes lines contain one of these, all other configured contents are ignored/removed, and a "Full Screen" Big Digit display showing current playback time of the running media is displayed, using the "num" widgets. If nothing is playing (plain idle screensaver), local system time will be shown.
+
+* $INFO[LCD.AlignCenter]
+
+Aligns the line where this Label is found centered when the text length doesn't exceed the display size. Applies only to text-only lines and lines containing a PlayIcon (Note: Icons stay fixed at the left while the rest of the text will be centered)
+
+* $INFO[LCD.AlignRight]
+
+Like $INFO[LCD.AlignCenter], but aligns the line to the right.
 
 === Example LCD.xml file ===
 Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. SoundGraph iMON LCD:
