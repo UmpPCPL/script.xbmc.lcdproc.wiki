@@ -32,7 +32,7 @@ A working XBMC installation. Linux tested, feedback on MacOS/Darwin, Windows et 
 The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11.0) - PVR variant highly recommended. A properly configured and working LCDproc setup is obligatory.
 
 == Installation ==
-'''Important note''': Please make sure to disable XBMC's core LCD/VFD support (disable Settings - Video - Use LCD/VFD) to not cause any conflicts!
+'''Important note''': Please make sure to disable XBMC's core LCD/VFD support (disable Settings - Video - Use LCD/VFD) to not cause any conflicts! (Hint for the brave compiling themselves: Try the removecorelcd branch from https://github.com/herrnst/xbmc/tree/removecorelcd for a LCD-less XBMC core :)
 
 As of now, no (third-party) repository exists for easy installation and/or updating. You currently need to clone this repository or download a repo tarball.
 
@@ -46,13 +46,13 @@ inside the clone destination directory.
 
 Optional:
 
-If you like to use a specific version (e.g. when something in master rendered your desired function unusable or causes breakage/python errors), checkout a release branch.
+If you like to use a specific version (e.g. when something in master rendered your desired function unusable or causes breakage/python errors), checkout a release tag.
 
 Use
- $ git branch -a
-to see available (release) branches. Then do
- $ git checkout --track -b <branchname> <remote>/<branchname>
-to switch to the desired branch.
+ $ git tag -l
+to see available (release) tags. Then do
+ $ git checkout <tagname>
+to switch to the desired release-tag.
 
 Then copy the repository contents to ~/.xbmc/addons/ or your XBMC installation system addon directory (e.g. /usr/share/xbmc/addons/), or create a symlink to the cloned GIT repo.
 === ZIP/Tarball method ===
@@ -64,8 +64,11 @@ Then unpack and move the contents to your preferred addon install location.
 
 Optional downloads:
  Version 1.1.0:
-   https://github.com/herrnst/script.xbmc.lcd/zipball/release/1.1.0
-   https://github.com/herrnst/script.xbmc.lcd/tarball/release/1.1.0
+   https://github.com/herrnst/script.xbmc.lcd/archive/release/1.1.0.zip
+   https://github.com/herrnst/script.xbmc.lcd/archive/release/1.1.0.tar.gz
+ Version 1.0.0:
+   https://github.com/herrnst/script.xbmc.lcd/archive/release/1.0.0.zip
+   https://github.com/herrnst/script.xbmc.lcd/archive/release/1.0.0.tar.gz
 
 == Configuration ==
 === GUI Add-On Settings ===
