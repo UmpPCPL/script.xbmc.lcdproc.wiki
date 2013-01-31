@@ -43,3 +43,10 @@ Afterwards, save this shell script to '''/etc/pm/sleep.d/92_lcdisplay''' and als
  esac
 
 Your display's backlight should now turn off when suspending, and turn on again when resuming.
+
+== Filled block chars wrong with CFontz-driven displays ==
+When using displays driven by LCDproc's CFontz driver, it might happen that the filled block char used by progress bars (using the $INFO[LCD.ProgressBar] InfoLabel) is displayed wrong, e.g. as a '''ÿ''' - this occasion has been reported with '''M204SD01B VFD Module''' hardware, of course YMMV with other CFontz hardware.
+
+As it seems, this is either a bug in the CFontz driver which maps the block char to the wrong character of the display's character ROM, or - regarding the mentioned hardware - a bug in the arduino library which acts as a middleware between LCDproc and the hardware. When the latter applies, the problem can be fixed by patching the arduino wrapper so when the filled block is to displayed, the correct char gets sent to the hardware. Apparently, there's no recipe (patch) available to just quickly fix this.
+
+For more information, please check [http://forum.xbmc.org/showthread.php?tid=143912&pid=1306389#pid1306389 this post by Elf1sh] at the XBMC.org community forum - credits to him for sharing this information.
