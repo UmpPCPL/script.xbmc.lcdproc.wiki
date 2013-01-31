@@ -44,8 +44,35 @@ Afterwards, save this shell script to '''/etc/pm/sleep.d/92_lcdisplay''' and als
 
 Your display's backlight should now turn off when suspending, and turn on again when resuming.
 
+== Getting Futaba/Targa mdm166a VFD hardware running on Ubuntu Precise ==
+This is a short guide to get Futaba/Targa mdm166a VFD modules running on Ubuntu 12.04 with the shipped lcdproc-0.5.5. Unfortunately, the supplied LCDproc package doesn't ship with the needed driver (due to a missing dependency), so this has to be manually built. Thanks to user freaksworth at the XBMCNerds.de forum for [http://www.xbmcnerds.com/index.php?page=Thread&threadID=12337 sharing this information]!
+
+* Update package lists and install required build dependencies:
+ $ sudo apt-get update && sudo apt-get install build-essential lcdproc
+
+* Manually build and install the missing libhid (due to this library being missing for whatever reason, the lcdproc package is built without the mdm166a driver):
+ $ wget http://alioth.debian.org/frs/download.php/1958/libhid-0.2.16.tar.gz
+ $ tar xzvf libhid-0.2.16.tar.gz
+ $ cd libhid-0.2.16
+ $ ./configure --disable-werror
+ $ make
+ $ sudo make install
+
+* Build LCDd with '''all''' modules enabled and copy the mdm166a driver to the LCDproc modules dir:
+ $ wget http://downloads.sourceforge.net/project/lcdproc/lcdproc/0.5.5/lcdproc-0.5.5.tar.gz
+ $ tar xzvf lcdproc-0.5.5.tar.gz
+ $ cd lcdproc-0.5.5
+ $ ./configure --enable-drivers=all
+ $ cd server/drivers
+ $ make
+ $ sudo cp mdm166a.so /usr/lib/lcdproc/.
+
+You can now enable (and thus use) the mdm166a driver by putting
+ Driver=mdm166a
+to your '''/etc/LCDd.conf''', replacing any existing "Driver="-lines. After restarting the LCDd service, the display should show it's empty server screen. The display is now ready to be used with XBMC and script.xbmc.lcd.
+
 == Filled block chars wrong with CFontz-driven displays ==
-When using displays driven by LCDproc's CFontz driver, it might happen that the filled block char used by progress bars (using the $INFO[LCD.ProgressBar] InfoLabel) is displayed wrong, e.g. as a '''ÿ''' - this occasion has been reported with '''M204SD01B VFD Module''' hardware, of course YMMV with other CFontz hardware.
+When using displays driven by LCDproc's CFontz driver, it might happen that the filled block char used by progress bars (using the $INFO[LCD.ProgressBar] InfoLabel) is displayed wrong, e.g. as a '''ÿ''' - this occasion has been reported with [http://playground.arduino.cc/Main/M204SD01B '''M204SD01B VFD Module'''] hardware, of course YMMV with other CFontz display modules.
 
 As it seems, this is either a bug in the CFontz driver which maps the block char to the wrong character of the display's character ROM, or - regarding the mentioned hardware - a bug in the arduino library which acts as a middleware between LCDproc and the hardware. When the latter applies, the problem can be fixed by patching the arduino wrapper so when the filled block is to displayed, the correct char gets sent to the hardware. Apparently, there's no recipe (patch) available to just quickly fix this.
 
