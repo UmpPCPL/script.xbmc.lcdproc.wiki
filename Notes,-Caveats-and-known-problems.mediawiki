@@ -2,3 +2,44 @@
 Please note that if the installed System Python Version is "older" than 2.7 (the case e.g. on Ubuntu Lucid 10.04, Debian Squeeze and maybe more), special care on upper/lower-case correctness has to be taken, as these versions don't support the "flags=re.IGNORECASE" statement for re.sub() calls.
 
 Please use the exact casings as described in the [[Home#wiki-Special_InfoLabel_handling|Configuration]] section, then everything should work perfectly.
+
+== Backlight not turned off on suspend ==
+As the addon currently doesn't have a way to determine if XBMC is instructed to suspend the system, you can try this little workaround which should turn off the display's backlight (tested and reported working on Ubuntu, YMMV on other distributions):
+
+* Create this Python script on your system (assuming '''/usr/local/bin/lcdbacklightoff.py''') and make it executable (chmod +x):
+ #!/usr/bin/env python
+ 
+ import telnetlib
+ import time
+ 
+ tn = telnetlib.Telnet()
+ 
+ tn.open("localhost", "13666")
+ tn.write("hello\n")
+ rep = tn.read_until("\n", 2)
+ 
+ tn.write("screen_add backlight\n")
+ rep = tn.read_until("\n", 2)
+ 
+ tn.write("screen_set backlight -priority alert\n")
+ rep = tn.read_until("\n", 2)
+ 
+ tn.write("screen_set backlight -backlight off\n")
+ rep = tn.read_until("\n", 2)
+ 
+ while True:
+   time.sleep(10)
+
+To make sure this works, you can try running it straight from the shell - your display's backlight should turn off, and turn on after stopping the script by hitting CTRL+C. If your LCDd runs on another host or some non-standard port, you need to adjust the line that says "tn.open(...)" accordingly.
+
+Afterwards, save this shell script to '''/etc/pm/sleep.d/92_lcdisplay''' and also make it executable:
+ case "${1}" in
+   suspend)
+     /usr/local/bin/lcdbacklightoff.py &
+     ;;
+   resume|thaw)
+     killall python
+ ;;
+ esac
+
+Your display's backlight should now turn off when suspending, and turn on again when resuming.
