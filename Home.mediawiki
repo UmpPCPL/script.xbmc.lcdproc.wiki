@@ -259,7 +259,7 @@ Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. S
  </lcd>
 
 == Caveats ==
-See the [[Notes,-Caveats-and-known-problems#wiki-Special_InfoLabel_handling|dedicated page]] for more info.
+See the [[Notes,-Caveats-and-known-problems|dedicated page]] for more info.
 
 == Credits ==
 
