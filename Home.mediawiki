@@ -1,7 +1,5 @@
 == Introduction ==
-As it currently seems, LCDproc support is going to be completely removed from XBMC core (the post-Frodo roadmap and several PR request comments suggest this).
-
-This Python addon provides a drop-in replacement for this functionality, while additionally improving things:
+Starting with XBMC 13.0, LCDproc support will be completely removed from XBMC core. This Python addon provides a drop-in replacement for this functionality, while additionally improving things:
 * '''New in 1.2.0''': Support for extra information display (icons, bars) on SoundGraph iMON LCD and Targa/Futaba mdm166a displays (icons will get lit according to currently playing media's codecs, etc.)
 * '''New in 1.2.0''': Option to align each line either left (default), centered or right via additional Labels
 * Cleaner communication with LCDd: All command replies are read back and reacted upon. Only things that are actually changed are written to the display, lowering socket communication and Bus/Serial communication load.
@@ -29,7 +27,7 @@ This Python addon provides a drop-in replacement for this functionality, while a
 == Requirements ==
 A working XBMC installation. Linux tested, feedback on MacOS/Darwin, Windows et al required.
 
-The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11.0) - PVR variant highly recommended. A properly configured and working LCDproc setup is obligatory.
+The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11.0) - PVR variant highly recommended. A properly configured and working LCDproc setup is obligatory. Getting LCDproc to work is not covered by this document.
 
 == Installation ==
 '''Important note''': Please make sure to disable XBMC's core LCD/VFD support (disable Settings - Video - Use LCD/VFD) to not cause any conflicts! (Hint for the brave compiling themselves: Try the removecorelcd branch from https://github.com/herrnst/xbmc/tree/removecorelcd for a LCD-less XBMC core :)
@@ -263,8 +261,8 @@ See the [[Notes,-Caveats-and-known-problems|dedicated page]] for more info.
 
 == Credits ==
 
-This addon was originally started by XBMC team member Memphiz. Thanks for your very kind permission to take your code as base for this! Original core implementation of the iMON/mdm166a support was done by vdr-portal.de's user theonlychriss.
+This addon was originally started by XBMC team member Memphiz (thanks!), and then taken as a base for further improvements, up to the state it's now at. Original core implementation (C++) of the iMON/mdm166a support was done by vdr-portal.de's user theonlychriss - thanks for making the iMON's fly ;)
 
 == License ==
 
-The addon is licensed under the terms of the GNU General Public License version 2. See LICENSE.txt or http://www.gnu.org/licenses/gpl-2.0.html for more information.
+The addon is licensed under the terms of the GNU General Public License version 2. See LICENSE.txt or [http://www.gnu.org/licenses/gpl-2.0.html] for more information.
