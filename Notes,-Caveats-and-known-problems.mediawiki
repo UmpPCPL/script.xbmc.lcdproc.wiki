@@ -69,7 +69,7 @@ This is a short guide to get Futaba/Targa mdm166a VFD modules running on Ubuntu 
 
 You can now enable (and thus use) the mdm166a driver by putting
  Driver=mdm166a
-to your '''/etc/LCDd.conf''', replacing any existing "Driver="-lines. After restarting the LCDd service, the display should show it's empty server screen. The display is now ready to be used with XBMC and script.xbmc.lcd.
+to your '''/etc/LCDd.conf''', replacing any existing "Driver="-lines. After restarting the LCDd service, the display should show it's empty server screen. The display is now ready to be used with XBMC and script.xbmc.lcdproc.
 
 == Filled block chars wrong with CFontz-driven displays ==
 When using displays driven by LCDproc's CFontz driver, it might happen that the filled block char used by progress bars (using the $INFO[LCD.ProgressBar] InfoLabel) is displayed wrong, e.g. as a '''ÿ''' - this occasion has been reported with [http://playground.arduino.cc/Main/M204SD01B '''M204SD01B VFD Module'''] hardware, of course YMMV with other CFontz display modules.
