@@ -30,7 +30,7 @@ A working XBMC installation. Linux tested, feedback on MacOS/Darwin, Windows et 
 The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11.0) - PVR variant highly recommended. A properly configured and working LCDproc setup is obligatory. Getting LCDproc to work is not covered by this document.
 
 == Installation ==
-'''Important note''': Please make sure to disable XBMC's core LCD/VFD support (option can be found at "Settings - System - Video output - Enable LCD/VFD") to not cause any conflicts! (Hint for the brave compiling themselves: Try the removecorelcd branch from https://github.com/herrnst/xbmc/tree/removecorelcd for a LCD-less XBMC core :)
+'''Important note''': Please make sure to disable XBMC's core LCD/VFD support (on Frodo, this option can be found at "Settings - System - Video output - Enable LCD/VFD") to not cause any conflicts! (Hint for the brave compiling themselves: Try the removecorelcd branch from https://github.com/herrnst/xbmc/tree/removecorelcd for a LCD-less XBMC core :)
 
 As of now, no (third-party) repository exists for easy installation and/or updating. You currently need to clone this repository or download a repo tarball.
 
