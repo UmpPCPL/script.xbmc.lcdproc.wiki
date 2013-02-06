@@ -9,7 +9,14 @@ Starting with XBMC 13.0, LCDproc support will be completely removed from XBMC co
 
 == Version changes ==
 
-=== 1.2.0 / current (master) ===
+Note: 1.x.x versions are version numbers maintained for XBMC-Eden, 2.x.x versions are Frodo-variants. Both versions are identical functionality-wise.
+
+=== 1.3.0 / 2.3.0 / current (master) ===
+In development:
+* Refactoring of backlight dimming handling and moving of many dim-related settings to the GUI
+* Support for alternate character encodings (differing from LCDproc's default ISO8859-1): Some hardware (namely HD44780-displays and iMON VFD have an enhanced charmap/font inside their roms - support for utilising that either by using different output encoding or directly addressing these chars through custom mapping is in the works.
+=== 1.2.0 / 2.2.0 ===
+* Maintain versions for Eden (1.x.x) and Frodo+ (2.x.x)
 * Support for extra stuff (icons, bars) on supporting displays
 * Extra stuff handling for SoundGraph iMON LCD and Futaba/Targa mdm166a VFD devices (presence will be autodetected)
 * Align each line either left (default), centered or right
@@ -25,18 +32,19 @@ Starting with XBMC 13.0, LCDproc support will be completely removed from XBMC co
 * initial addon release
 
 == Requirements ==
-A working XBMC installation. Linux tested, feedback on MacOS/Darwin, Windows et al required.
+A working XBMC installation. Linux tested and supported, MacOS/Darwin, Windows reported working, others should also work but is untested. Feedback welcome.
 
 The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11.0) - PVR variant highly recommended. A properly configured and working LCDproc setup is obligatory. Getting LCDproc to work is not covered by this document.
 
 == Installation ==
+=== Preface ===
 '''Important note''': Please make sure to disable XBMC's core LCD/VFD support (on Frodo, this option can be found at "Settings - System - Video output - Enable LCD/VFD") to not cause any conflicts! (Hint for the brave compiling themselves: Try the removecorelcd branch from https://github.com/herrnst/xbmc/tree/removecorelcd for a LCD-less XBMC core :)
 
-As of now, no (third-party) repository exists for easy installation and/or updating. You currently need to clone this repository or download a repo tarball.
+=== Real Easy install ===
+As of Feb 05, 2013, stable release versions (beginning with 1.2.0/2.2.0) are available to be installed through XBMC's official addon repository, so no more need to manually download tar/zipballs and care about putting things to the correct location! ;)
 
-After installation, don't forget to enable the addon using XBMC's addon manager if it's not automatically enabled.
-
-=== GIT clone method ===
+=== Manual install ===
+==== GIT clone method ====
  $ git clone git://github.com/herrnst/script.xbmc.lcdproc.git
 If updates (new commits - WARNING! May cause addon breakage! :) ) are available, you can simply do
  $ git pull
@@ -53,7 +61,7 @@ to see available (release) tags. Then do
 to switch to the desired release-tag.
 
 Then copy the repository contents to ~/.xbmc/addons/ or your XBMC installation system addon directory (e.g. /usr/share/xbmc/addons/), or create a symlink to the cloned GIT repo.
-=== ZIP/Tarball method ===
+==== ZIP/Tarball method ====
 Download an archive with the contents of the master branch from
  https://github.com/herrnst/script.xbmc.lcdproc/zipball/master
 or
@@ -67,6 +75,8 @@ Optional downloads:
  Version 1.0.0:
    https://github.com/herrnst/script.xbmc.lcdproc/archive/release/1.0.0.zip
    https://github.com/herrnst/script.xbmc.lcdproc/archive/release/1.0.0.tar.gz
+
+After installation, don't forget to enable the addon using XBMC's addon manager if it's not automatically enabled.
 
 == Configuration ==
 === GUI Add-On Settings ===
