@@ -271,7 +271,7 @@ See the [[Notes,-Caveats-and-known-problems|dedicated page]] for more info.
 
 == Credits ==
 
-This addon was originally started by XBMC team member Memphiz (thanks!), and then taken as a base for further improvements, up to the state it's now at. Original core implementation (C++) of the iMON/mdm166a support was done by vdr-portal.de's user theonlychriss - thanks for making the iMON's fly ;)
+This addon was originally started by XBMC team member Memphiz (thanks!), and then taken as a base for further improvements, up to the state it's now at. Original core implementation (C++) of the iMON/mdm166a support was done by Christian Leuschen - thanks for making the iMON's fly ;)
 
 == License ==
 
