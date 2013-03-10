@@ -37,7 +37,7 @@ The addon is designed for Frodo (12.0) and up, but also works fine with Eden (11
 
 == Installation ==
 === Preface ===
-'''Important note''': Please make sure to disable XBMC's core LCD/VFD support (on Frodo, this option can be found at "Settings - System - Video output - Enable LCD/VFD") to not cause any conflicts! (Hint for the brave compiling themselves: Try the removecorelcd branch from https://github.com/herrnst/xbmc/tree/removecorelcd for a LCD-less XBMC core :)
+'''Important note''': Please make sure to disable XBMC's core LCD/VFD support (on Frodo, this option can be found at "Settings - System - Video output - Enable LCD/VFD") to not cause any conflicts! (Hint for the brave compiling themselves: Try the Frodo-12.0-removecorelcd branch from https://github.com/herrnst/xbmc/tree/Frodo-12.0-removecorelcd - Frodo 12.0 release - or the Frodo-removecorelcd branch from https://github.com/herrnst/xbmc/tree/Frodo-removecorelcd - Frodo 12.x backports - for a LCD-less XBMC core. XBMC-13 is LCD-less since https://github.com/xbmc/xbmc/commit/156eb79c25d66c5336816ed5bdfe5908adca514c :)
 
 === Real Easy install ===
 As of Feb 05, 2013, stable release versions (beginning with 1.2.0/2.2.0) are available to be installed through XBMC's official addon repository, so no more need to manually download tar/zipballs and care about putting things to the correct location! ;)
