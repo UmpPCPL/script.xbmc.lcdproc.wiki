@@ -1,7 +1,7 @@
 == Introduction ==
 Starting with XBMC 13.0, LCDproc support will be completely removed from XBMC core. This Python addon provides a drop-in replacement for this functionality, while additionally improving things:
-* '''New in 1.2.0''': Support for extra information display (icons, bars) on SoundGraph iMON LCD and Targa/Futaba mdm166a displays (icons will get lit according to currently playing media's codecs, etc.)
-* '''New in 1.2.0''': Option to align each line either left (default), centered or right via additional Labels
+* '''New in 1.2.0/2.2.0''': Support for extra information display (icons, bars) on SoundGraph iMON LCD and Targa/Futaba mdm166a displays (icons will get lit according to currently playing media's codecs, etc.)
+* '''New in 1.2.0/2.2.0''': Option to align each line either left (default), centered or right via additional Labels
 * Cleaner communication with LCDd: All command replies are read back and reacted upon. Only things that are actually changed are written to the display, lowering socket communication and Bus/Serial communication load.
 * Special chars (icons, progress bars, big numbers) no longer are written directly to LCDd. Icons, progress bars and big numbers are handled by their respective widget equivalents. This removes the need for character translation tables and enables these features for all (even character-based) displays supported by LCDd's drivers. Matching InfoLabels are intercepted by the addon and no longer be passed to GUIInfoManager.
 * Changes to LCD.xml or configuration parameters at most require only a reload of the addon. It is no longer required to restart XBMC.
@@ -12,9 +12,8 @@ Starting with XBMC 13.0, LCDproc support will be completely removed from XBMC co
 Note: 1.x.x versions are version numbers maintained for XBMC-Eden, 2.x.x versions are Frodo-variants. Both versions are identical functionality-wise.
 
 === 1.3.0 / 2.3.0 / current (master) ===
-In development:
-* Refactoring of backlight dimming handling and moving of many dim-related settings to the GUI
-* Support for alternate character encodings (differing from LCDproc's default ISO8859-1): Some hardware (namely HD44780-displays and iMON VFD have an enhanced charmap/font inside their roms - support for utilising that either by using different output encoding or directly addressing these chars through custom mapping is in the works.
+* Refactored backlight dimming handling, all dim-related settings now moved to the GUI settings
+* Support for alternate character encodings (differing from LCDproc's default ISO8859-1) added: Some hardware (namely HD44780-displays and iMON VFD) have an enhanced charmap/font inside their roms - support for utilising that either by using different output encoding or directly addressing these chars through custom mapping has been added.
 === 1.2.0 / 2.2.0 ===
 * Maintain versions for Eden (1.x.x) and Frodo+ (2.x.x)
 * Support for extra stuff (icons, bars) on supporting displays
