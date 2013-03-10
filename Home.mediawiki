@@ -75,10 +75,16 @@ Then unpack and move the contents to your preferred addon install location.
 
 Optional downloads:
  Version 2.2.x+ - Frodo:
+   Version 2.2.1:
+     https://github.com/herrnst/script.xbmc.lcdproc/archive/release/2.2.1.zip
+     https://github.com/herrnst/script.xbmc.lcdproc/archive/release/2.2.1.tar.gz
    Version 2.2.0:
      https://github.com/herrnst/script.xbmc.lcdproc/archive/release/2.2.0.zip
      https://github.com/herrnst/script.xbmc.lcdproc/archive/release/2.2.0.tar.gz
  Version 1.2.x+ - Eden:
+   Version 1.2.1:
+     https://github.com/herrnst/script.xbmc.lcdproc/archive/release/1.2.1.zip
+     https://github.com/herrnst/script.xbmc.lcdproc/archive/release/1.2.1.tar.gz
    Version 1.2.0:
      https://github.com/herrnst/script.xbmc.lcdproc/archive/release/1.2.0.zip
      https://github.com/herrnst/script.xbmc.lcdproc/archive/release/1.2.0.tar.gz
