@@ -1,5 +1,5 @@
-=== GUI Add-On Settings ===
-==== Category: Behaviour ====
+= GUI Add-On Settings =
+== Category: Behaviour ==
 
 '''Delay for scrolling text''':
 
@@ -27,7 +27,7 @@ Enabled by the "Use alternate charset" option. Selects an output encoding for ch
 
 Note: This option will only have a (properly working) effect on HD44780 and iMON-VFD (NOT iMON-LCD!) hardware.
 
-==== Category: Backlight ====
+== Category: Backlight ==
 
 '''Dim on video/LiveTV playback''':
 
@@ -49,7 +49,7 @@ Delay in seconds until the backlight gets dimmed or turned off when any of the "
 
 Turns off display backlight when unloading the addon (e.g. when shutting down XBMC).
 
-==== Category: Connection ====
+== Category: Connection ==
 
 '''Use remote LCDproc''':
 
@@ -71,10 +71,10 @@ Show animated LCDproc heartbeat symbol ontop of XBMC display contents.
 
 If enabled, suppressed kai toaster popup display for connection problems/restoration to LCDd (default: enabled).
 
-=== LCD.xml ===
+= LCD.xml =
 Inside LCD.xml's &lt;lcd&gt;&lt;/lcd&gt; configuration block, these tags can be set to change the behaviour and contents of the addon:
 
-==== Options ====
+== Options ==
 
 * &lt;scrollseparator&gt;(separatortext)&lt;/scrollseparator&gt;
 
@@ -100,7 +100,7 @@ If set to "on" or "true", any playing indicator (like dedicated PLAY icons, spin
 
 Sets additional display bar '''X''' (depending on display type, up to 20 additional bars manageable) to represent the specified value. "progress" represents a progress bar of the currently playing media. "volume" shows XBMC's volume setting. "volumehidden" shows the volume setting during a volume change, otherwise a blank/empty bar. "menu" shows a 100% filled bar when the menu is active.
 
-==== Modes ====
+== Modes ==
 
 * &lt;navigation&gt;...&lt;/navigation&gt;
 
@@ -134,7 +134,7 @@ XBMC is playing Live TV delivered via any PVR addon.
 
 Playing Live Radio from PVR addon.
 
-==== Special InfoLabel handling ====
+== Special InfoLabel handling ==
 
 These InfoLabels are intercepted by this addon and replaced by native LCDd widgets:
 
@@ -158,7 +158,7 @@ Aligns the line where this Label is found centered when the text length doesn't 
 
 Like $INFO[LCD.AlignCenter], but aligns the line to the right.
 
-=== Example LCD.xml file ===
+= Example LCD.xml file =
 Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. SoundGraph iMON LCD:
 
  <lcd>
