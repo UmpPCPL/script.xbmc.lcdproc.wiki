@@ -171,6 +171,7 @@ Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. S
     <icontextoffset>2</icontextoffset>
     <allowemptylines>off</allowemptylines>
     <disableplayindicatoronpause>off</disableplayindicatoronpause>
+    <centerbigdigits>on</centerbigdigits>
     <extrabar1>progress</extrabar1>
     <extrabar2>volume</extrabar2>
     <navigation>
