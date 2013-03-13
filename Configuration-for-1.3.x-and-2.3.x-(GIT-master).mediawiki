@@ -96,6 +96,10 @@ Set this to "on" or "true" if empty/blank lines should not be filtered but rathe
 
 If set to "on" or "true", any playing indicator (like dedicated PLAY icons, spinning discs et al) are disabled/turned off when the playing media is paused. Applies to displays supported by the extraicon/bar functionality only.
 
+* &lt;centerbigdigits&gt;[on|true]&lt;centerbigdigits&gt;
+
+Set to "on" or "true" to align any bigdigit-display (system or playtime) centered.
+
 * &lt;extrabar'''X'''&gt;[progress|volume|volumehidden|menu]&lt;/extrabar'''X'''&gt;
 
 Sets additional display bar '''X''' (depending on display type, up to 20 additional bars manageable) to represent the specified value. "progress" represents a progress bar of the currently playing media. "volume" shows XBMC's volume setting. "volumehidden" shows the volume setting during a volume change, otherwise a blank/empty bar. "menu" shows a 100% filled bar when the menu is active.
