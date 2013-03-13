@@ -165,44 +165,45 @@ Like $INFO[LCD.AlignCenter], but aligns the line to the right.
 = Example LCD.xml file =
 Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. SoundGraph iMON LCD:
 
- <lcd>
-    <scrollseparator>*</scrollseparator>
-    <progressbarsurroundings>on</progressbarsurroundings>
-    <icontextoffset>2</icontextoffset>
-    <allowemptylines>off</allowemptylines>
-    <disableplayindicatoronpause>off</disableplayindicatoronpause>
-    <centerbigdigits>on</centerbigdigits>
-    <extrabar1>progress</extrabar1>
-    <extrabar2>volume</extrabar2>
-    <navigation>
-       <line>$INFO[System.CurrentWindow]</line>
-       <line>$INFO[System.CurrentControl]</line>
-    </navigation>
-    <music>
-       <line>$INFO[LCD.PlayIcon] $INFO[Player.Time]</line>
-       <line>$INFO[MusicPlayer.Artist] - $INFO[MusicPlayer.Title]</line>
-    </music>
-    <video>
-       <line>$INFO[LCD.PlayIcon] $INFO[Player.Time]</line>
-       <line>$INFO[VideoPlayer.Title]</line>
-    </video>
-    <general>
-       <line>XBMC running...</line>
-       <line>$INFO[System.Time] $INFO[System.Date]</line>
-    </general>
-    <screensaver>
-      <line>$INFO[LCD.TimeWide21]</line>
-    </screensaver>
-    <xbelaunch>
-      <line>Playing</line>
-      <line>$INFO[System.LaunchXBE]</line>
-    </xbelaunch>
-    <pvrtv>
-       <line>$INFO[VideoPlayer.ChannelName]</line>
-       <line>$INFO[VideoPlayer.Title]</line>
-    </pvrtv>
-    <pvrradio>
-       <line>$INFO[MusicPlayer.ChannelName]: $INFO[MusicPlayer.Title]</line>
-       <line>$INFO[LCD.ProgressBar]</line>
-    </pvrradio>
- </lcd>
+ &lt;lcd&gt;
+    &lt;scrollseparator&gt;*&lt;/scrollseparator&gt;
+    &lt;progressbarsurroundings&gt;on&lt;/progressbarsurroundings&gt;
+    &lt;icontextoffset&gt;2&lt;/icontextoffset&gt;
+    &lt;allowemptylines&gt;off&lt;/allowemptylines&gt;
+    &lt;disableplayindicatoronpause&gt;off&lt;/disableplayindicatoronpause&gt;
+    &lt;centerbigdigits&gt;on&lt;/centerbigdigits&gt;
+    &lt;extrabar1&gt;progress&lt;/extrabar1&gt;
+    &lt;extrabar2&gt;volume&lt;/extrabar2&gt;
+    &lt;navigation&gt;
+       &lt;line&gt;$INFO[System.CurrentWindow]&lt;/line&gt;
+       &lt;line&gt;$INFO[System.CurrentControl]&lt;/line&gt;
+    &lt;/navigation&gt;
+    &lt;music&gt;
+       &lt;line&gt;$INFO[LCD.PlayIcon] $INFO[Player.Time]&lt;/line&gt;
+       &lt;line&gt;$INFO[MusicPlayer.Artist] - $INFO[MusicPlayer.Title]&lt;/line&gt;
+    &lt;/music&gt;
+    &lt;video&gt;
+       &lt;line&gt;$INFO[LCD.PlayIcon] $INFO[Player.Time]&lt;/line&gt;
+       &lt;line&gt;$INFO[VideoPlayer.Title]&lt;/line&gt;
+    &lt;/video&gt;
+    &lt;general&gt;
+       &lt;line&gt;XBMC running...&lt;/line&gt;
+       &lt;line&gt;$INFO[System.Time] $INFO[System.Date]&lt;/line&gt;
+    &lt;/general&gt;
+    &lt;screensaver&gt;
+      &lt;line&gt;$INFO[LCD.TimeWide21]&lt;/line&gt;
+    &lt;/screensaver&gt;
+    &lt;xbelaunch&gt;
+      &lt;line&gt;Playing&lt;/line&gt;
+      &lt;line&gt;$INFO[System.LaunchXBE]&lt;/line&gt;
+    &lt;/xbelaunch&gt;
+    &lt;pvrtv&gt;
+       &lt;line&gt;$INFO[VideoPlayer.ChannelName]&lt;/line&gt;
+       &lt;line&gt;$INFO[VideoPlayer.Title]&lt;/line&gt;
+    &lt;/pvrtv&gt;
+    &lt;pvrradio&gt;
+       &lt;line&gt;$INFO[MusicPlayer.ChannelName]: $INFO[MusicPlayer.Title]&lt;/line&gt;
+       &lt;line&gt;$INFO[LCD.ProgressBar]&lt;/line&gt;
+    &lt;/pvrradio&gt;
+ &lt;/lcd&gt;
+
