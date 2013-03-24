@@ -7,6 +7,7 @@ Please use the exact casings as described in the [[Home#wiki-Special_InfoLabel_h
 As the addon currently doesn't have a way to determine if XBMC is instructed to suspend the system, you can try this little workaround which should turn off the display's backlight (tested and reported working on Ubuntu, YMMV on other distributions):
 
 * Create this Python script on your system (assuming '''/usr/local/bin/lcdbacklightoff.py''') and make it executable (chmod +x):
+ 
  #!/usr/bin/env python
  
  import telnetlib
