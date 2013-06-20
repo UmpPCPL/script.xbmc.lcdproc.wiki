@@ -1,5 +1,7 @@
 == Introduction ==
 Starting with XBMC 13.0, LCDproc support will be completely removed from XBMC core. This Python addon provides a drop-in replacement for this functionality, while additionally improving things:
+* '''New in 1.3.0/2.3.0''': TV-Show mode to display related information when playing items from the TV-show library
+* '''New in 1.3.0/2.3.0''': Support for using alternate char mappings for improved character display of non-ISO8859-1 languages
 * '''New in 1.2.0/2.2.0''': Support for extra information display (icons, bars) on SoundGraph iMON LCD and Targa/Futaba mdm166a displays (icons will get lit according to currently playing media's codecs, etc.)
 * '''New in 1.2.0/2.2.0''': Option to align each line either left (default), centered or right via additional Labels
 * Cleaner communication with LCDd: All command replies are read back and reacted upon. Only things that are actually changed are written to the display, lowering socket communication and Bus/Serial communication load.
@@ -12,12 +14,16 @@ Starting with XBMC 13.0, LCDproc support will be completely removed from XBMC co
 Note: 1.x.x versions are version numbers maintained for XBMC-Eden, 2.x.x versions are Frodo-variants. Both versions are identical functionality-wise.
 
 === 1.3.0 / 2.3.0 / current (master) ===
-* Refactored backlight dimming handling, all dim-related settings now moved to the GUI settings
-* Support for alternate character encodings (differing from LCDproc's default ISO8859-1) added: Some hardware (namely HD44780-displays and iMON VFD) have an enhanced charmap/font inside their roms - support for utilising that either by using different output encoding or directly addressing these chars through custom mapping has been added.
+* Alternate charmap selection, support for HD44780/iMON ROM (A00 and A02 variants) charsets
+* New "tvshow" mode, active when playing media from the TV-shows database
+* Refactored backlight dimming handling and configuration via GUI settings
 * Cleaned up and improved TCP/Telnet socket handling
 * Indicate internet stream on extraicon-supported displays
-* Use XBMC's time for daytime display on BigDigit-mode and thus properly display 12/24h clocks
+* Use XBMC's time for daytime display on BigDigit-mode and thus properly display 12/24h clocks, improve bigdigit handling
 * Additional "finetuning"-options for extraicon/bar-support
+* Option to entirely disable extra stuff support
+* Always load defaults so LCD.xml in the masterprofile acts as user override, makes additions like new modes or wrong spelling in XML tags not result in empty displays
+* Bugfixes and friends, of course
 === 1.2.1 / 2.2.1 ===
 * Bugfixes, Credits, slightly more convenient configuration option bools
 === 1.2.0 / 2.2.0 ===
