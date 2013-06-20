@@ -31,11 +31,11 @@ Note: This option will only have a (properly working) effect on HD44780 and iMON
 
 '''Dim on video/LiveTV playback''':
 
-Dims or turns off display backlight when playing a video or LiveTV. This supersedes the matching "<disableonplay>"-option.
+Dims or turns off display backlight when playing a video or LiveTV. This supersedes the matching "&lt;disableonplay&gt;"-option.
 
 '''Dim on music/radio playback''':
 
-Dims or turns off display backlight when playing music or "Live radio" via the PVR function. This supersedes the matching "<disableonplay>"-option.
+Dims or turns off display backlight when playing music or "Live radio" via the PVR function. This supersedes the matching "&lt;disableonplay&gt;"-option.
 
 '''Dim on screensaver''':
 
@@ -206,4 +206,3 @@ Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. S
        <line>$INFO[LCD.ProgressBar]</line>
     </pvrradio>
  </lcd>
-
