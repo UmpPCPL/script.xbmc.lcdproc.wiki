@@ -8,16 +8,19 @@ As the addon currently doesn't have a way to determine if XBMC is instructed to 
 
 * Create this Python script on your system (assuming '''/usr/local/bin/lcdbacklightoff.py''') and make it executable (chmod +x):
  
- #!/usr/bin/env python
+ #!/usr/bin/env python2
  
  import telnetlib
  import time
+ import re
  
  tn = telnetlib.Telnet()
  
  tn.open("localhost", "13666")
  tn.write("hello\n")
  rep = tn.read_until("\n", 2)
+ 
+ lcdinfo = re.match("^connect .+ protocol ([0-9\.]+) lcd wid (\d+) hgt (\d+) cellwid (\d+) cellhgt (\d+)$", rep)
  
  tn.write("screen_add backlight\n")
  rep = tn.read_until("\n", 2)
@@ -28,12 +31,23 @@ As the addon currently doesn't have a way to determine if XBMC is instructed to 
  tn.write("screen_set backlight -backlight off\n")
  rep = tn.read_until("\n", 2)
  
+ # overwrite/"empty" screen if proper lcdinfo was received
+ if lcdinfo is not None:
+   tn.write("widget_add backlight cleartext scroller\n")
+   rep = tn.read_until("\n", 2)
+ 
+   tn.write("widget_set backlight cleartext 1 1 %s %s m 1 \"\"\n" % (lcdinfo.group(2), lcdinfo.group(3)))
+   rep = tn.read_until("\n", 2)
+ 
  while True:
    time.sleep(10)
 
 To make sure this works, you can try running it straight from the shell - your display's backlight should turn off, and turn on after stopping the script by hitting CTRL+C. If your LCDd runs on another host or some non-standard port, you need to adjust the line that says "tn.open(...)" accordingly.
 
 Afterwards, save this shell script to '''/etc/pm/sleep.d/92_lcdisplay''' and also make it executable:
+ 
+ #! /bin/sh
+ 
  case "${1}" in
    suspend)
      /usr/local/bin/lcdbacklightoff.py &
