@@ -23,9 +23,13 @@ If enabled, the "Charset" option below is enabled, providing a selection of supp
 
 '''Charset''':
 
-Enabled by the "Use alternate charset" option. Selects an output encoding for characters sent to LCDd. All available standard encodings require a properly set up "Charmap" option in the LCDd configuration to correctly display all characters. If your LCDd doesn't support custom charmaps, you can try to set this to the special "HD44780-ROM" option which provides a custom encoding specially crafted for displays with character roms compatible with HD44780 displays.
+Enabled by the "Use alternate charset" option. Selects an output encoding for characters sent to LCDd. All available standard encodings require a properly set up "Charmap" option in the LCDd configuration to correctly display all characters. If your LCDd doesn't support custom charmaps and have a display with a HD44780-compatible character ROM (probably any display driven by LCDproc's hd44780 driver, SoundGraph iMON VFD and maybe others), you can try to set this to one of the special "HD44780-ROM" options which provide a custom encoding specially crafted for displays with compatible character roms. Select the correct mapping matching your specific display and character ROM (A00 = Katakana / A02 = Cyrillic), and set the "Charmap" option in the driver section of LCDd.conf to "none".
 
-Note: This option will only have a (properly working) effect on HD44780 and iMON-VFD (NOT iMON-LCD!) hardware.
+Note: Might (will!) cause broken character display on non-supporting or unsupported display hardware.
+
+'''Support for extra display elements (e.g. icons)''':
+
+If disabled (default: enabled), this will cause extra display stuff (e.g. iMON bars+icons) to not be utilised even when supported.
 
 == Category: Backlight ==
 
@@ -92,13 +96,13 @@ If specified, this overrides the default offset of two (2) characters for lines 
 
 Set this to "on" or "true" if empty/blank lines should not be filtered but rather be inserted for layout purposes, e.g. when using displays with more than 4 text lines.
 
-* &lt;disableplayindicatoronpause&gt;[on|true]&lt;/disableplayindicatoronpause&gt;
-
-If set to "on" or "true", any playing indicator (like dedicated PLAY icons, spinning discs et al) are disabled/turned off when the playing media is paused. Applies to displays supported by the extraicon/bar functionality only.
-
 * &lt;centerbigdigits&gt;[on|true]&lt;centerbigdigits&gt;
 
 Set to "on" or "true" to align any bigdigit-display (system or playtime) centered.
+
+* &lt;disableplayindicatoronpause&gt;[on|true]&lt;/disableplayindicatoronpause&gt;
+
+If set to "on" or "true", any playing indicator (like dedicated PLAY icons, spinning discs et al) are disabled/turned off when the playing media is paused. Applies to displays supported by the extraicon/bar functionality only.
 
 * &lt;extrabar'''X'''&gt;[progress|volume|volumehidden|menu]&lt;/extrabar'''X'''&gt;
 
@@ -116,7 +120,11 @@ XBMC playing music.
 
 * &lt;video&gt;...&lt;/video&gt;
 
-XBMC playing video/movie/TV show.
+XBMC playing video/movie.
+
+* &lt;tvshow&gt;...&lt;/tvshow&gt;
+
+XBMC playing TV show.
 
 * &lt;general&gt;...&lt;/general&gt;
 
@@ -186,6 +194,10 @@ Usable configuration example for 16x2 character (96x16 graphic) displays, e.g. S
        <line>$INFO[LCD.PlayIcon] $INFO[Player.Time]</line>
        <line>$INFO[VideoPlayer.Title]</line>
     </video>
+    <tvshow>
+       <line>$INFO[LCD.PlayIcon] $INFO[Player.Time]</line>
+       <line>$INFO[VideoPlayer.TVShowTitle]: $INFO[VideoPlayer.Title]</line>
+    </tvshow> 
     <general>
        <line>XBMC running...</line>
        <line>$INFO[System.Time] $INFO[System.Date]</line>
