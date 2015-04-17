@@ -43,7 +43,7 @@ Dla seriali polskich umieszczamy je w katalogu **tvshowsPL**
     tvshowsPL/Tytuł Polski (ROK)/Season 2/superserialPL_S02E01.hd.mp4
     tvshowsPL/Tytuł Polski (ROK)/Season 2/superserialPL_S02E02.hd.mp4
 
-##Usuwanie zawartości
+##Usuwanie filmów
     FILMY -> (wybieramy film) -> (menu kontekstowe) -> 
     Zarządzaj... -> Usuń z biblioteki
     (zgadzamy się na usunięcie)
