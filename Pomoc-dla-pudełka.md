@@ -2,17 +2,17 @@
 
 Sprawdzamy IP adres który nam się przydzielił
 
-    System -> O systemiwe -> Podsumowanie -> Adres IP: 192.168.1.13
+    System -> O systemie -> Podsumowanie -> Adres IP: 192.168.1.13
 
 **Windows Share** Wpisujemy do explorera windows adres
 
     \\IP_ADDRESS
     n.p. \\192.168.1.13
 
-**Sterowanie klienta torrent** Wpisujemy do przeglądarki 
+**Sterowanie klienta torrent** Wpisujemy do przeglądarki www
 
-    \\IP_ADDRESS:9091
-    n.p. \\192.168.1.13:9091
+    IP_ADDRESS:9091
+    n.p. http://192.168.1.13:9091
 
 ##Struktura na dysk
 **Filmy**
