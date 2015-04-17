@@ -11,7 +11,7 @@ Sprawdzamy IP adres który nam się przydzielił
 
 **Sterowanie klienta torrent** Wpisujemy do przeglądarki 
 
-    \\IP_ADDRESS:**9091**
+    \\IP_ADDRESS:9091
     n.p. \\192.168.1.13:9091
 
 ##Struktura na dysk
