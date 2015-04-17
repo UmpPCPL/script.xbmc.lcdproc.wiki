@@ -2,11 +2,11 @@
 
 Sprawdzamy IP adres który nam się przydzielił
 
-    System -> O systemiwe -> Podsumowanie -> Adres IP:
+    System -> O systemiwe -> Podsumowanie -> Adres IP: 192.168.1.13
 
-Wpisujemy do explorera windows
+Wpisujemy do explorera windows adres
 
-   \\
+   \\192.168.1.13
 
 ##Struktura na dysk
 **Filmy**
