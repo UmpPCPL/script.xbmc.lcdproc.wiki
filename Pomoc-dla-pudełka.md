@@ -13,13 +13,14 @@ Jak to nie zadziała to:
 
 **Seriale**
 
-Dane do wypełnienia biblioteki brane są z serwisy _**thetvdb.org**_.
+Dane do wypełnienia biblioteki brane są z serwisy _**thetvdb.org**_. Katalog główny **tvshows**.
 Każdy z seriali należy umieszczać w ODDZIELNYM katalogu. Każdy z sezonów w podkatalogu. Nazwy jak poniżej:
 
     tvshows/Tytuł Angielski (ROK)/Season 2/superserialS02E01.hd.mp4
     tvshows/Tytuł Angielski (ROK)/Season 2/superserialS02E02.hd.mp4
-    tvshows/Tytuł Angielski (ROK)/Season 2/superserialS03E01.hd.mp4
-    tvshows/Tytuł Angielski (ROK)/Season 2/superserialS03E02.hd.mp4
+
+    tvshows/Tytuł Angielski (ROK)/Season 3/superserialS03E01.hd.mp4
+    tvshows/Tytuł Angielski (ROK)/Season 3/superserialS03E02.hd.mp4
  
 Dla seriali polskich umieszczamy je w katalogu **tvshowsPL**
 
