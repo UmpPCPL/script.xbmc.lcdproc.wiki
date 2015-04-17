@@ -1,3 +1,13 @@
+##Dostęp z laptopa
+
+Sprawdzamy IP adres który nam się przydzielił
+
+    System -> O systemiwe -> Podsumowanie -> Adres IP:
+
+Wpisujemy do explorera windows
+
+   \\
+
 ##Struktura na dysk
 **Filmy**
 
