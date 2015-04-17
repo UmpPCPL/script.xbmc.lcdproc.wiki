@@ -14,7 +14,7 @@ Jak to nie zadziała to:
 **Seriale**
 
 Dane do wypełnienia biblioteki brane są z serwisy _**thetvdb.org**_.
-Każdy z seriali należy umieszczać w ODDZIELNYM katalogu. Każdy z sezonów w potkatalogu. Nazwy jak poniżej:
+Każdy z seriali należy umieszczać w ODDZIELNYM katalogu. Każdy z sezonów w podkatalogu. Nazwy jak poniżej:
 
     tvshows/Tytuł Angielski (ROK)/Season 2/superserialS02E01.hd.mp4
     tvshows/Tytuł Angielski (ROK)/Season 2/superserialS02E02.hd.mp4
