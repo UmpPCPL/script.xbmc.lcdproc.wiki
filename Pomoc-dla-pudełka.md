@@ -1,3 +1,14 @@
+##Struktura na dysk
+Dane do wypełnienia biblioteki brane są z serwisy filmweb.pl.
+Każdy z filmów należy umieszczać w ODDZIELNYM katalogu. Nazwy jak poniżej:
+
+    videos/Tytuł Angielski (ROK)/super.film.mp4
+    videos/Tytuł Polski (ROK)/super.film.mp4
+
+Jak to nie zadziała to:
+
+    videos/Tytuł Angielski - Tytuł Polski (ROK)/super.film.mp
+
 ##Usuwanie zawartości
     FILMY -> (wybieramy film) -> (menu kontekstowe) -> 
     Zarządzaj... -> Usuń z biblioteki
