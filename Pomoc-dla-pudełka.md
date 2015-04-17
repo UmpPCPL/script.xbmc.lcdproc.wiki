@@ -6,7 +6,7 @@ Sprawdzamy IP adres który nam się przydzielił
 
 Wpisujemy do explorera windows adres
 
-   \\192.168.1.13
+    \\192.168.1.13
 
 ##Struktura na dysk
 **Filmy**
