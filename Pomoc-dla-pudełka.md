@@ -1,5 +1,7 @@
 ##Struktura na dysk
-Dane do wypełnienia biblioteki brane są z serwisy filmweb.pl.
+**Filmy**
+
+Dane do wypełnienia biblioteki brane są z serwisy _**filmweb.pl**_.
 Każdy z filmów należy umieszczać w ODDZIELNYM katalogu. Nazwy jak poniżej:
 
     videos/Tytuł Angielski (ROK)/super.film.mp4
@@ -8,6 +10,21 @@ Każdy z filmów należy umieszczać w ODDZIELNYM katalogu. Nazwy jak poniżej:
 Jak to nie zadziała to:
 
     videos/Tytuł Angielski - Tytuł Polski (ROK)/super.film.mp
+
+**Seriale**
+
+Dane do wypełnienia biblioteki brane są z serwisy _**thetvdb.org**_.
+Każdy z seriali należy umieszczać w ODDZIELNYM katalogu. Każdy z sezonów w potkatalogu. Nazwy jak poniżej:
+
+    tvshows/Tytuł Angielski (ROK)/Season 2/superserialS02E01.hd.mp4
+    tvshows/Tytuł Angielski (ROK)/Season 2/superserialS02E02.hd.mp4
+    tvshows/Tytuł Angielski (ROK)/Season 2/superserialS03E01.hd.mp4
+    tvshows/Tytuł Angielski (ROK)/Season 2/superserialS03E02.hd.mp4
+ 
+Dla seriali polskich umieszczamy je w katalogu **tvshowsPL**
+
+    tvshowsPL/Tytuł Polski (ROK)/Season 2/superserialPL_S02E01.hd.mp4
+    tvshowsPL/Tytuł Polski (ROK)/Season 2/superserialPL_S02E02.hd.mp4
 
 ##Usuwanie zawartości
     FILMY -> (wybieramy film) -> (menu kontekstowe) -> 
